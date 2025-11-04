@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forgive Me — Attiii ❤️ Anam</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Lottie player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+
+  <!-- canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
+
+  <!-- Animate.css small util (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    :root{
+      --p1: #fff0f4;
+      --p2: #ffeef5;
+      --accent: #ff2f6d;
+      --accent2: #ff7aa3;
+      --muted: #6b5160;
+      --glass: rgba(255,255,255,0.85);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #fff4f9 0%, #fff7f4 18%, #fffaf7 48%, #fffdfb 100%);
+      display:flex;align-items:center;justify-content:center;padding:20px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .sticker {
+  width: 150px;
+  height: auto;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+    .app {
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,250,250,0.98));
+      border-radius:22px;
+      box-shadow: 0 30px 80px rgba(198,136,163,0.12);
+      overflow:hidden;
+      position:relative;
+      min-height:560px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+    }
+
+    .left {
+      padding:48px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      justify-content:center;
+      position:relative;
+    }
+    .brand {
+      font-family:'Great Vibes', serif;
+      font-size:34px;
+      color:var(--accent);
+      letter-spacing:0.6px;
+    }
+    h1{margin:0;font-size:28px;color:#3b2b33;line-height:1.05;}
+    p.lead{margin:0;color:var(--muted);font-size:15px;}
+
+    .right {
+      background: linear-gradient(180deg, rgba(255,230,240,0.9), rgba(255,244,247,0.95));
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      position:relative;
+    }
+
+    .panel {
+      width:100%;
+      max-width:360px;
+      background:var(--glass);
+      border-radius:16px;
+      padding:18px;
+      text-align:center;
+      box-shadow: 0 12px 30px rgba(215,140,170,0.08);
+      position:relative;
+      z-index:2;
+    }
+
+    .question{font-weight:700;font-size:20px;color:#3a222b;margin-bottom:8px;}
+    .sub{font-size:13px;color:var(--muted);margin-bottom:12px;}
+    .sticker{margin:10px auto 12px;}
+
+    .actions{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap;}
+    .btn{
+      padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;border:0;
+      box-shadow:0 8px 20px rgba(0,0,0,0.06);
+      display:inline-flex;align-items:center;gap:10px;user-select:none;
+    }
+    .btn-yes{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white}
+    .btn-no{
+      background:#ffe2eb;
+      color:var(--accent);
+      border:2px solid #ffb5c9;
+      transition:background .3s;
+    }
+    .btn-no:hover{background:#ffd1df;}
+
+    .hint{margin-top:12px;color:#8a6a77;font-size:13px;}
+
+    /* overlays */
+    .overlay {
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg, rgba(255,246,247,0.0), rgba(255,244,247,0.98));
+      z-index:5;pointer-events:none;opacity:0;transition:opacity .6s ease;padding:40px;
+    }
+    .overlay.show{pointer-events:auto;opacity:1;}
+
+    .confession-card, .celebration-card {
+      width:100%;max-width:700px;background:linear-gradient(180deg, white, #fff7f7);
+      border-radius:18px;padding:26px;text-align:center;
+      box-shadow:0 25px 60px rgba(200,120,150,0.08);
+    }
+    .confession-card h2{margin:0;font-size:26px;color:#42202a;font-weight:800;}
+    .confession-card p{color:var(--muted);font-size:16px;margin-top:8px;line-height:1.5;}
+    .names{margin-top:12px;font-family:'Great Vibes';font-size:36px;color:var(--accent);text-shadow:0 6px 20px rgba(255,115,160,0.18);}
+
+    .celebrate-visuals{display:flex;flex-direction:column;align-items:center;gap:12px;}
+    .final-msg{font-size:20px;font-weight:700;color:#5a2a36;}
+    .final-sub{color:var(--muted);font-size:15px;}
+
+    /* hearts animation background responsive */
+    @media (max-width:920px){
+      .app{grid-template-columns:1fr;min-height:700px}
+      .left{padding:28px;text-align:center}
+      .right{padding:22px}
+      h1{font-size:22px}
+      .question{font-size:18px}
+      .btn{padding:10px 16px;font-size:14px}
+      .sticker lottie-player{width:160px !important;height:160px !important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="left">
+      <div class="brand">Forgive Me</div>
+      <h1>For Wiffeyy — a little effort from Hubbyy</h1>
+      <p class="lead">I messed up and I want to make it right. Please go through this — it's just for you. ❤️</p>
+      <div style="margin-top:18px;color:var(--muted)">
+        <p style="margin:0 0 8px">A tiny journey: <strong>Playful → Heartfelt → Celebration</strong></p>
+        <p style="margin:0;font-size:14px;color:#8b6b74">Tip: Tap the buttons. Everything is made with love❤️</p>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="panel" id="panel">
+        <div class="question">Can You Please Forgive Me??</div>
+        <div class="sub">I made this just for you — please be honest ❤</div>
+
+        <div class="sticker" id="stickerWrap">
+          <!-- Cute Manja sticker -->
+          <img src="manja.gif" alt="Manja Sticker" style="width:120px;height:120px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1);"/>
+        </div>
+
+        <div class="actions" id="actions">
+          <button class="btn btn-yes" id="btnYes">Yes 😇</button>
+          <button class="btn btn-no" id="btnNo">No 😠</button>
+        </div>
+        <div class="hint" id="hint">Choose honestly — I promise to listen.</div>
+      </div>
+    </div>
+
+    <!-- Confession Overlay -->
+    <div class="overlay" id="confessionOverlay">
+      <div class="confession-card">
+        <h2>My heart to yours, Anam</h2>
+        <p>I’m really sorry for the times I hurt you. You mean the world to me. I miss your smile more than anything — I promise to listen, to learn, and to make things better every day.</p>
+        <div class="names">Attiii ❤ Anam</div>
+        <div style="margin-top:18px"><button class="btn btn-yes" id="forgiveBtn">Forgive Me 💖</button></div>
+        <p style="margin-top:12px;color:var(--muted)">(This is from my heart — no more stupid mistakes, I promise.)</p>
+      </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="overlay" id="celebrationOverlay">
+      <div class="celebration-card">
+        <div class="celebrate-visuals">
+          <img src="hug.gif" alt="Cute Love Sticker" style="width:200px; height:auto; border-radius:20px;">
+          <div class="final-msg">You said yes, Anam! 💕</div>
+          <div class="final-sub">Thank you — you’ve filled my day with light. I love you forever. — <strong>Attiii</strong></div>
+          <div style="margin-top:10px">
+            <button class="btn btn-yes" id="hugBtn">Send a Virtual Hug 🤗</button>
+            <button class="btn btn-no" id="replayBtn">Show Again 🔁</button>
+          </div>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">
+            <em>Tap "Send a Virtual Hug" for floating hearts and a soft melody.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const btnYes=document.getElementById('btnYes'),btnNo=document.getElementById('btnNo'),
+    hint=document.getElementById('hint'),stickerWrap=document.getElementById('stickerWrap'),
+    confessionOverlay=document.getElementById('confessionOverlay'),
+    celebrationOverlay=document.getElementById('celebrationOverlay'),
+    forgiveBtn=document.getElementById('forgiveBtn'),
+    hugBtn=document.getElementById('hugBtn'),replayBtn=document.getElementById('replayBtn'),
+    panel=document.getElementById('panel');
+    let noClicks=0,noEvasive=false;
+
+    function enableNoEvasion(){
+      if(noEvasive)return;noEvasive=true;
+      hint.innerText="Oh come on... don't be stubborn. Try to catch 'No' if you can 😏";
+      btnNo.addEventListener('pointerenter',evasive);
+      setInterval(()=>{if(noEvasive)evasive();},3000);
+    }
+    function evasive(){
+      const pr=panel.getBoundingClientRect(),br=btnNo.getBoundingClientRect(),
+      pad=12,maxL=pr.width-br.width-pad,maxT=pr.height-br.height-pad,
+      left=Math.random()*maxL,top=Math.random()*maxT;
+      btnNo.style.position='absolute';btnNo.style.left=left+'px';btnNo.style.top=top+'px';
+      btnNo.style.transition='left .28s ease, top .28s ease';
+    }
+
+    function playMelody(){
+      try{
+        const ctx=new(AudioContext||webkitAudioContext)(),now=ctx.currentTime,
+        master=ctx.createGain();master.connect(ctx.destination);
+        const osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type='triangle';osc.frequency.setValueAtTime(440,now);
+        g.gain.setValueAtTime(0.1,now);osc.connect(g);g.connect(master);
+        osc.start(now);osc.stop(now+1);
+      }catch(e){console.log(e);}
+    }
+
+    function openConfession(){confessionOverlay.classList.add('show');}
+    function openCelebration(){confessionOverlay.classList.remove('show');celebrationOverlay.classList.add('show');if(window.confetti){confetti({particleCount:160,spread:70,origin:{y:0.5}});} }
+
+    btnYes.onclick=()=>{openConfession();hint.innerText="Thank you — please read this from my heart.";}
+    btnNo.onclick=()=>{noClicks++;if(noClicks===1){hint.innerText="Oh... Think again, please 🥺";}else if(noClicks===2){hint.innerText="Come on, one smile? It hurts me more than you know.";}else{enableNoEvasion();}};
+    forgiveBtn.onclick=()=>{playMelody();openCelebration();}
+    hugBtn.onclick=()=>{playMelody();if(window.confetti){confetti({particleCount:120,spread:90,origin:{y:0.6}});}}
+    replayBtn.onclick=()=>{celebrationOverlay.classList.remove('show');confessionOverlay.classList.add('show');}
+  })();
+  </script>
+</body>
+</html>
